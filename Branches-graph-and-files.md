@@ -39,12 +39,13 @@ The **Graph** tab in the centre draws the whole commit graph: local branches, re
 - The tree marks files with uncommitted changes as dirty dots and shows the file count. Every tracked and untracked file is listed — there is no path cap, so a repository with tens of thousands of files (or 100k) still shows its whole tree, virtualized so only the rows on screen are drawn.
 - **Filter files** narrows the tree; **Collapse all** folds every folder; **Refresh** re-reads the workspace.
 - Click a file to open it in the centre as a read-only preview with syntax highlighting.
+- Right-click a file and choose **Reveal in Explorer** to select it in the OS file manager. The action is available for the working tree only; a file that is no longer on disk opens its folder instead.
 - Picking another revision shows a `Viewing <ref> (read-only)` banner; **× Working tree** returns to the current workspace. A read-only tree does not mark working-tree status.
 - Left panel remembers collapsed folders separately for each task and inspected revision.
 
 ### File preview and blame
 
-The preview shows the file with its path, size and language, and a **Blame** toggle. With blame on, every line is prefixed with the author and date of the commit that last touched it; hovering a line lists the commit and its message. Text in the preview can be selected and copied; **Ask Agent** in the preview header asks an agent about the whole file.
+The preview shows the file with its path, size, encoding and language, and a **Blame** toggle. The encoding label sits next to the size: exact for UTF-8, a guess marked `(likely)` otherwise. With blame on, every line is prefixed with the author and date of the commit that last touched it; hovering a line lists the commit and its message. Text in the preview can be selected and copied; **Ask Agent** in the preview header asks an agent about the whole file.
 
 A `path:line` reference in the terminal opens the file at that line directly (`Ctrl`+click), which is the fastest way from an agent's message to the code it talks about.
 
@@ -93,12 +94,13 @@ Next: [Conflicts](./Conflicts.md).
 - Дерево помечает файлы с незакоммиченными изменениями точкой и показывает число файлов. Показываются все отслеживаемые и неотслеживаемые файлы — ограничения по числу путей нет, поэтому репозиторий с десятками тысяч файлов (и 100k) всё равно видит своё дерево целиком, виртуализированно: рисуются только строки на экране.
 - **Filter files** сужает дерево; **Collapse all** сворачивает папки; **Refresh** перечитывает воркспейс.
 - Клик по файлу открывает его в центре как read-only превью с подсветкой синтаксиса.
+- Правый клик по файлу и **Reveal in Explorer** выделяет файл в файловом менеджере. Действие доступно только для рабочего дерева; если файла больше нет на диске, откроется его папка.
 - У другой ревизии появляется баннер `Viewing <ref> (read-only)`; **× Working tree** возвращает текущий воркспейс. У read-only дерева нет статуса рабочего дерева.
 - Левая панель запоминает свёрнутые папки отдельно для каждой задачи и просматриваемой ревизии.
 
 ### Превью файла и blame
 
-Превью показывает путь, размер и язык файла и переключатель **Blame**. С включённым blame перед каждой строкой стоят автор и дата коммита, последним трогавшего её; наведение на строку показывает коммит и его сообщение. Текст превью выделяется и копируется; **Ask Agent** в шапке превью спрашивает агента о файле целиком.
+Превью показывает путь, размер, кодировку и язык файла и переключатель **Blame**. Метка кодировки стоит рядом с размером: точная для UTF-8, иначе предположение с пометкой `(likely)`. С включённым blame перед каждой строкой стоят автор и дата коммита, последним трогавшего её; наведение на строку показывает коммит и его сообщение. Текст превью выделяется и копируется; **Ask Agent** в шапке превью спрашивает агента о файле целиком.
 
 Ссылка `path:line` в терминале (`Ctrl`+клик) открывает файл сразу на этой строке — самый короткий путь от сообщения агента к коду, о котором оно говорит.
 
